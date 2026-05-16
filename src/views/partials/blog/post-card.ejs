@@ -1,0 +1,32 @@
+<% const summary = post.subheadline || post.excerpt || (post.content ? post.content.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim().slice(0, 160) : "Ringkasan artikel belum tersedia."); %>
+<% const publishedLabel = new Date(post.publishedAt || post.createdAt || post.updatedAt || Date.now()).toLocaleDateString("id-ID", {
+  day: "numeric",
+  month: "short",
+  year: "numeric"
+}); %>
+
+<article class="blog-post-card group">
+  <a href="/posts/<%= post.slug %>" class="blog-post-card-media">
+    <% if (post.featuredImage) { %>
+      <img src="<%= post.featuredImage %>" alt="<%= post.title %>" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+    <% } else { %>
+      <div class="blog-post-card-fallback">
+        <i class="fa-regular fa-image text-3xl"></i>
+      </div>
+    <% } %>
+  </a>
+  <div class="blog-post-card-body">
+    <div class="blog-card-eyebrow">
+      <span><i class="fa-solid fa-chart-line"></i> Insight</span>
+      <span><%= publishedLabel %></span>
+    </div>
+    <h2 class="blog-post-card-title">
+      <a href="/posts/<%= post.slug %>"><%= post.title %></a>
+    </h2>
+    <p class="blog-post-card-summary line-clamp-3"><%= summary %></p>
+    <div class="blog-post-card-meta">
+      <span><i class="fa-regular fa-clock"></i> <%= post.readingTime || 2 %> min read</span>
+      <span><i class="fa-regular fa-eye"></i> <%= post.viewCount || 0 %> views</span>
+    </div>
+  </div>
+</article>

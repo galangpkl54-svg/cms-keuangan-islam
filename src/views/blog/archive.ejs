@@ -1,0 +1,27 @@
+<section class="space-y-8">
+  <section class="blog-section-panel">
+    <div class="blog-section-heading">
+      <div>
+        <p class="blog-kicker">Archive</p>
+        <h1 class="blog-section-title"><%= archiveTitle %></h1>
+      </div>
+      <p class="max-w-2xl text-sm leading-7 text-[color:var(--blog-muted)]">
+        Kumpulan artikel yang dikurasi dengan tampilan lebih refined untuk pengalaman baca bertema finansial profesional.
+      </p>
+    </div>
+  </section>
+
+  <div class="blog-post-grid">
+    <% if (posts.length) { %>
+      <% posts.forEach((post) => { %>
+        <%- include("../partials/blog/post-card", { post }) %>
+      <% }) %>
+    <% } else { %>
+      <div class="blog-empty-state">
+        Belum ada artikel yang terhubung dengan arsip ini.
+      </div>
+    <% } %>
+  </div>
+
+  <%- include("../partials/pagination", { pagination }) %>
+</section>

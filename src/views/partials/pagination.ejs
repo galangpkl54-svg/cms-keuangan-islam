@@ -1,0 +1,33 @@
+<% if (pagination && pagination.totalPages > 1) { %>
+  <nav class="blog-pagination-shell" aria-label="Pagination">
+    <a
+      class="blog-pagination-link <%= pagination.hasPrev ? '' : 'pointer-events-none opacity-50' %>"
+      href="<%= pagination.hasPrev ? pagination.prevUrl : '#' %>"
+      aria-label="Previous page"
+    >
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Previous</span>
+    </a>
+
+    <div class="blog-pagination-pages">
+      <% pagination.pages.forEach((item) => { %>
+        <a
+          href="<%= item.url %>"
+          class="blog-pagination-page <%= item.current ? 'is-current' : '' %>"
+          <% if (item.current) { %>aria-current="page"<% } %>
+        >
+          <%= item.number %>
+        </a>
+      <% }) %>
+    </div>
+
+    <a
+      class="blog-pagination-link <%= pagination.hasNext ? '' : 'pointer-events-none opacity-50' %>"
+      href="<%= pagination.hasNext ? pagination.nextUrl : '#' %>"
+      aria-label="Next page"
+    >
+      <span>Next</span>
+      <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </nav>
+<% } %>

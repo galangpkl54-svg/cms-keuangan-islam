@@ -1,0 +1,27 @@
+<section class="space-y-8">
+  <section class="blog-section-panel">
+    <div class="blog-section-heading">
+      <div>
+        <p class="blog-kicker">Search Result</p>
+        <h1 class="blog-section-title">Hasil pencarian: <%= q || "-" %></h1>
+      </div>
+      <p class="max-w-2xl text-sm leading-7 text-[color:var(--blog-muted)]">
+        <%= total %> artikel ditemukan untuk kata kunci ini.
+      </p>
+    </div>
+  </section>
+
+  <div class="blog-post-grid">
+    <% if (posts.length) { %>
+      <% posts.forEach((post) => { %>
+        <%- include("../partials/blog/post-card", { post }) %>
+      <% }) %>
+    <% } else { %>
+      <div class="blog-empty-state">
+        Tidak ada artikel yang cocok dengan kata kunci ini.
+      </div>
+    <% } %>
+  </div>
+
+  <%- include("../partials/pagination", { pagination }) %>
+</section>

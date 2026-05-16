@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="id" class="h-full">
+  <head>
+    <% const pageMeta = typeof meta !== "undefined" && meta ? meta : {}; %>
+    <% const publicSiteTitle = "Finansial Islam"; %>
+    <% const siteTitle = typeof appName !== "undefined" ? appName : publicSiteTitle; %>
+    <% const year = typeof currentYear !== "undefined" ? currentYear : new Date().getFullYear(); %>
+    <% const pageTitle = typeof title !== "undefined" ? title : ""; %>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title><%= pageMeta.title || pageTitle || publicSiteTitle %></title>
+    <script>
+      document.documentElement.classList.remove("dark");
+      document.documentElement.style.colorScheme = "light";
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="/css/app.css" />
+    <meta name="description" content="<%= pageMeta.description || 'Wawasan editorial modern untuk keuangan profesional dan bisnis amanah.' %>" />
+    <% if (pageMeta.robots) { %>
+      <meta name="robots" content="<%= pageMeta.robots %>" />
+    <% } %>
+    <% if (pageMeta.canonical) { %>
+      <link rel="canonical" href="<%= pageMeta.canonical %>" />
+    <% } %>
+    <% if (pageMeta.image) { %>
+      <meta property="og:image" content="<%= pageMeta.image %>" />
+    <% } %>
+    <% if (pageMeta.canonical) { %>
+      <meta property="og:url" content="<%= pageMeta.canonical %>" />
+    <% } %>
+    <meta property="og:title" content="<%= pageMeta.title || pageTitle || publicSiteTitle %>" />
+    <meta property="og:description" content="<%= pageMeta.description || 'Finansial Islam modern' %>" />
+    <meta property="og:type" content="<%= pageMeta.type || 'website' %>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="<%= pageMeta.title || pageTitle || publicSiteTitle %>" />
+    <meta name="twitter:description" content="<%= pageMeta.description || 'Finansial Islam modern' %>" />
+    <% if (pageMeta.image) { %>
+      <meta name="twitter:image" content="<%= pageMeta.image %>" />
+    <% } %>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Manrope", "ui-sans-serif", "system-ui", "sans-serif"],
+              serif: ["Cormorant Garamond", "ui-serif", "Georgia", "serif"]
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="/js/app.js" defer></script>
+  </head>
+  <body class="min-h-full wp-shell blog-theme">
+    <script>
+      window.CMS_CSRF_TOKEN = "";
+      window.CMS_INITIAL_NOTICES = <%- JSON.stringify((typeof notice !== "undefined" && notice) ? [{ type: typeof noticeType !== "undefined" && noticeType ? noticeType : "info", message: notice }] : []) %>;
+    </script>
+    <header class="sticky top-0 z-40 px-3 pt-2 sm:px-4 lg:px-6">
+      <div class="blog-nav-shell mx-auto w-full max-w-[96rem]">
+        <div class="flex flex-col gap-3 px-4 py-3 lg:flex-row lg:items-center lg:gap-5 lg:px-5">
+          <a href="/" class="blog-brand-card group">
+            <span class="blog-brand-mark">F</span>
+            <span class="blog-brand-copy">
+              <span class="blog-brand-eyebrow">Islamic Finance Journal</span>
+              <span class="blog-brand-name"><%= publicSiteTitle %></span>
+            </span>
+          </a>
+
+          <form action="/search" method="get" class="w-full lg:ml-auto lg:max-w-xl">
+            <div class="blog-search-card">
+              <label class="relative block">
+                <span class="sr-only">Search articles</span>
+                <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-[color:var(--blog-muted)] transition-colors duration-200">
+                  <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </span>
+                <input
+                  name="q"
+                  value="<%= typeof q === 'string' ? q : '' %>"
+                  placeholder="Cari artikel, topik, atau istilah keuangan..."
+                  class="blog-search-input wp-input w-full border-[color:var(--wp-border)] bg-[color:var(--wp-surface)]/85 pl-11 text-sm shadow-none transition-colors duration-200"
+                />
+              </label>
+            </div>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <main class="blog-main-shell mx-auto max-w-[96rem] px-4 py-8 lg:px-8">
+      <%- body %>
+    </main>
+
+    <footer class="blog-footer border-t border-[color:var(--blog-border)]">
+      <div class="mx-auto grid max-w-[96rem] gap-8 px-4 py-12 lg:grid-cols-[1.5fr_1fr] lg:px-8">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 text-lg font-semibold tracking-tight text-slate-950 dark:text-white">
+            <span class="blog-footer-mark">F</span>
+            <span><%= publicSiteTitle %></span>
+          </div>
+          <p class="max-w-xl text-sm leading-7 text-[color:var(--blog-muted)]">
+            Ruang baca untuk artikel finansial, bisnis amanah, dan wawasan profesional dengan visual yang lebih refined, hangat, dan kredibel.
+          </p>
+          <p class="text-xs uppercase tracking-[0.3em] text-[color:var(--blog-soft-muted)]">Emerald, gold, and ivory editorial system</p>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <h2 class="text-sm font-semibold uppercase tracking-[0.32em] text-[color:var(--blog-soft-muted)]">Navigation</h2>
+            <ul class="mt-4 space-y-3 text-sm text-[color:var(--blog-muted)]">
+              <li><a class="transition-colors hover:text-[color:var(--blog-accent-strong)]" href="/">Home</a></li>
+              <li><a class="transition-colors hover:text-[color:var(--blog-accent-strong)]" href="/search">Search</a></li>
+              <li><a class="transition-colors hover:text-[color:var(--blog-accent-strong)]" href="/admin/login">Admin</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-sm font-semibold uppercase tracking-[0.32em] text-[color:var(--blog-soft-muted)]">Editorial Note</h2>
+            <p class="mt-4 text-sm leading-7 text-[color:var(--blog-muted)]">
+              Halaman publik ini difokuskan pada pengalaman membaca yang tenang, terpercaya, dan nyaman untuk artikel bertema finansial profesional.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-[color:var(--blog-border)]">
+        <div class="mx-auto flex max-w-[96rem] flex-col gap-2 px-4 py-4 text-sm text-[color:var(--blog-muted)] lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div>Copyright <%= year %> <%= publicSiteTitle %>.</div>
+          <div>Built with Node.js, Express, Prisma, and Tailwind.</div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

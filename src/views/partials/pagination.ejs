@@ -4,6 +4,7 @@
       class="blog-pagination-link <%= pagination.hasPrev ? '' : 'pointer-events-none opacity-50' %>"
       href="<%= pagination.hasPrev ? pagination.prevUrl : '#' %>"
       aria-label="Previous page"
+      <%= pagination.hasPrev ? 'data-open-new-tab' : '' %>
     >
       <i class="fa-solid fa-arrow-left"></i>
       <span>Previous</span>
@@ -14,6 +15,7 @@
         <a
           href="<%= item.url %>"
           class="blog-pagination-page <%= item.current ? 'is-current' : '' %>"
+          data-open-new-tab
           <% if (item.current) { %>aria-current="page"<% } %>
         >
           <%= item.number %>
@@ -25,6 +27,7 @@
       class="blog-pagination-link <%= pagination.hasNext ? '' : 'pointer-events-none opacity-50' %>"
       href="<%= pagination.hasNext ? pagination.nextUrl : '#' %>"
       aria-label="Next page"
+      <%= pagination.hasNext ? 'data-open-new-tab' : '' %>
     >
       <span>Next</span>
       <i class="fa-solid fa-arrow-right"></i>

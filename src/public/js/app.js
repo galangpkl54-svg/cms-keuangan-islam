@@ -1,5 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement;
+  const body = document.body;
   const csrfToken = window.CMS_CSRF_TOKEN || "";
   const mediaLimitMb = Number(window.CMS_MEDIA_LIMIT_MB) || 5;
   const mediaLimitBytes = mediaLimitMb * 1024 * 1024;
@@ -127,6 +128,27 @@ document.addEventListener("DOMContentLoaded", () => {
   };
   root.classList.remove("dark");
   root.style.colorScheme = "light";
+  const enableNewTabNavigation = () => {
+    if (!(body instanceof HTMLBodyElement) || !body.classList.contains("blog-theme")) {
+      return;
+    }
+
+    const links = document.querySelectorAll("a[data-open-new-tab]");
+    links.forEach((link) => {
+      if (!(link instanceof HTMLAnchorElement)) {
+        return;
+      }
+
+      const href = String(link.getAttribute("href") || "").trim();
+      if (!href || href.startsWith("#")) {
+        return;
+      }
+
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+  };
+  enableNewTabNavigation();
   const getFormDraftKey = (form) => {
     if (!(form instanceof HTMLFormElement)) {
       return "";

@@ -16,7 +16,7 @@
 
         <div class="flex flex-wrap justify-center gap-3">
           <a href="#artikel-terbaru" class="wp-btn wp-btn-primary">Jelajahi artikel</a>
-          <a href="/search" class="wp-btn wp-btn-secondary">Cari topik spesifik</a>
+          <a href="/search" class="wp-btn wp-btn-secondary" data-open-new-tab>Cari topik spesifik</a>
         </div>
 
         <div class="blog-home-stats">
@@ -55,7 +55,7 @@
           <% if (typeof posts !== "undefined" && posts && posts.length) { %>
             <% posts.forEach((post, index) => { %>
               <article class="blog-story-card group h-full">
-                <a href="/posts/<%= post.slug %>" class="blog-story-card__media">
+                <a href="/posts/<%= post.slug %>" class="blog-story-card__media" data-open-new-tab>
                   <% if (post.featuredImage) { %>
                     <img src="<%= post.featuredImage %>" alt="<%= post.title %>" loading="<%= index === 0 ? 'eager' : 'lazy' %>" />
                   <% } else { %>
@@ -72,7 +72,7 @@
                   </div>
 
                   <h3 class="blog-story-card__title">
-                    <a href="/posts/<%= post.slug %>"><%= post.title %></a>
+                    <a href="/posts/<%= post.slug %>" data-open-new-tab><%= post.title %></a>
                   </h3>
 
                   <p class="blog-story-card__excerpt">
@@ -105,7 +105,7 @@
           <div class="flex flex-wrap gap-2.5">
             <% if (typeof categories !== "undefined" && categories && categories.length) { %>
               <% categories.forEach((category) => { %>
-                <a href="/categories/<%= category.slug %>" class="blog-taxonomy-pill"><%= category.name %></a>
+                <a href="/categories/<%= category.slug %>" class="blog-taxonomy-pill" data-open-new-tab><%= category.name %></a>
               <% }) %>
             <% } else { %>
               <span class="blog-taxonomy-pill is-muted">Tidak ada kategori</span>
@@ -121,7 +121,7 @@
           <div class="flex flex-wrap gap-2.5">
             <% if (typeof tags !== "undefined" && tags && tags.length) { %>
               <% tags.forEach((tag) => { %>
-                <a href="/tags/<%= tag.slug %>" class="blog-taxonomy-pill">#<%= tag.name %></a>
+                <a href="/tags/<%= tag.slug %>" class="blog-taxonomy-pill" data-open-new-tab>#<%= tag.name %></a>
               <% }) %>
             <% } else { %>
               <span class="blog-taxonomy-pill is-muted">Belum ada tag</span>

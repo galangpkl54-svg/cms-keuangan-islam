@@ -239,10 +239,10 @@
 
         <div class="mt-8 flex flex-wrap gap-2">
           <% post.postCategories.forEach((item) => { %>
-            <a href="/categories/<%= item.category.slug %>" class="blog-chip-link"><%= item.category.name %></a>
+            <a href="/categories/<%= item.category.slug %>" class="blog-chip-link" data-open-new-tab><%= item.category.name %></a>
           <% }) %>
           <% post.postTags.forEach((item) => { %>
-            <a href="/tags/<%= item.tag.slug %>" class="blog-chip-link"><%= item.tag.name %></a>
+            <a href="/tags/<%= item.tag.slug %>" class="blog-chip-link" data-open-new-tab><%= item.tag.name %></a>
           <% }) %>
         </div>
       </section>
@@ -283,7 +283,7 @@
         <div class="mt-6 grid gap-4 md:grid-cols-2">
           <% if (related.length) { %>
             <% related.forEach((item) => { %>
-              <a href="/posts/<%= item.slug %>" class="blog-link-card group">
+              <a href="/posts/<%= item.slug %>" class="blog-link-card group" data-open-new-tab>
                 <div class="text-xs font-semibold uppercase tracking-[0.28em] text-[color:var(--blog-accent-strong)]">Artikel terkait</div>
                 <div class="mt-3 text-lg font-semibold leading-snug text-[color:var(--blog-text-strong)] transition-colors group-hover:text-[color:var(--blog-accent-strong)]"><%= item.title %></div>
                 <div class="mt-3 flex flex-wrap items-center gap-3 text-xs text-[color:var(--blog-soft-muted)]">
